@@ -1,34 +1,12 @@
-import { useState, useMemo } from 'react'
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { getOffers, getProjects } from '../api'
-import { BILLING_PARTNERS, PROJECT_MANAGERS } from '../data'
-
-const CURRENT_USER_KEY = 'miebach-current-user'
-
-function getCurrentUser(): string {
-  try {
-    return localStorage.getItem(CURRENT_USER_KEY) ?? ''
-  } catch {
-    return ''
-  }
-}
-
-function setCurrentUser(user: string) {
-  localStorage.setItem(CURRENT_USER_KEY, user)
-}
-
-const USER_OPTIONS = [...new Set([...PROJECT_MANAGERS, ...BILLING_PARTNERS])].sort()
+import { CURRENT_USER } from '../profileStore'
 
 export function Dashboard() {
-  const [currentUser, setUserState] = useState(getCurrentUser)
+  const currentUser = CURRENT_USER
   const offers = getOffers()
   const projects = getProjects()
-
-  const handleUserChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const v = e.target.value
-    setCurrentUser(v)
-    setUserState(v)
-  }
 
   const myOffers = useMemo(() => {
     if (!currentUser) return offers
@@ -51,37 +29,21 @@ export function Dashboard() {
 
   return (
     <div className="card">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
-        <h2 className="section-title" style={{ margin: 0 }}>My Offers & Projects</h2>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <label htmlFor="current-user" style={{ margin: 0, fontSize: '0.875rem' }}>I am:</label>
-          <select
-            id="current-user"
-            value={currentUser}
-            onChange={handleUserChange}
-            style={{ minWidth: '180px' }}
-          >
-            <option value="">All (no filter)</option>
-            {USER_OPTIONS.map(u => (
-              <option key={u} value={u}>{u}</option>
-            ))}
-          </select>
-        </div>
-      </div>
-      <p style={{ margin: '0 0 1rem 0', color: 'var(--slate-600)', fontSize: '0.875rem' }}>
-        Offers and projects where you are involved as Project Manager, Billing Partner, or team member.
+      <h2 className="section-title" style={{ margin: '0 0 1rem 0' }}>My Offers & Projects</h2>
+      <p style={{ margin: '0 0 1rem 0', color: 'var(--gray-600)', fontSize: '0.875rem' }}>
+        Welcome, <strong>{currentUser}</strong>. Here are your offers and projects.
       </p>
 
-      <h3 style={{ margin: '1.25rem 0 0.75rem 0', fontSize: '1rem', color: 'var(--miebach-navy)' }}>Offers</h3>
+      <h3 style={{ margin: '1.25rem 0 0.75rem 0', fontSize: '1.1rem', fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'var(--miebach-charcoal)' }}>Offers</h3>
       {myOffers.length === 0 ? (
-        <p style={{ color: 'var(--slate-500)', margin: 0 }}>No offers yet.</p>
+        <p style={{ color: 'var(--gray-500)', margin: 0 }}>No offers yet. Create an offer folder to get started.</p>
       ) : (
         <ul className="list-offers" style={{ marginBottom: '1.5rem' }}>
           {myOffers.map(offer => (
             <li key={offer.id}>
               <div>
                 <strong>{offer.metadata.offerName}</strong>
-                <span style={{ marginLeft: '0.5rem', fontSize: '0.8125rem', color: 'var(--slate-500)' }}>
+                <span style={{ marginLeft: '0.5rem', fontSize: '0.8125rem', color: 'var(--gray-500)' }}>
                   {offer.metadata.gid} · {offer.metadata.customerName}
                 </span>
                 <div style={{ marginTop: '0.25rem' }}>
@@ -98,16 +60,16 @@ export function Dashboard() {
         </ul>
       )}
 
-      <h3 style={{ margin: '1.25rem 0 0.75rem 0', fontSize: '1rem', color: 'var(--miebach-navy)' }}>Projects</h3>
+      <h3 style={{ margin: '1.25rem 0 0.75rem 0', fontSize: '1.1rem', fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'var(--miebach-charcoal)' }}>Projects</h3>
       {myProjects.length === 0 ? (
-        <p style={{ color: 'var(--slate-500)', margin: 0 }}>No projects yet.</p>
+        <p style={{ color: 'var(--gray-500)', margin: 0 }}>No projects yet. Create a project from a won offer.</p>
       ) : (
         <ul className="list-offers">
           {myProjects.map(project => (
             <li key={project.id}>
               <div>
                 <strong>{project.metadata.offerName}</strong>
-                <span style={{ marginLeft: '0.5rem', fontSize: '0.8125rem', color: 'var(--slate-500)' }}>
+                <span style={{ marginLeft: '0.5rem', fontSize: '0.8125rem', color: 'var(--gray-500)' }}>
                   {project.metadata.gid} · {project.metadata.customerName}
                 </span>
                 <div style={{ marginTop: '0.25rem' }}>
@@ -124,7 +86,10 @@ export function Dashboard() {
         </ul>
       )}
 
-      <div style={{ marginTop: '2rem' }}>
+      <div style={{ marginTop: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+        <Link to={`/profile/${encodeURIComponent(currentUser)}`} className="btn-secondary" style={{ textDecoration: 'none', display: 'inline-block' }}>
+          My profile
+        </Link>
         <Link to="/offer/new" className="btn-accent" style={{ textDecoration: 'none', display: 'inline-block' }}>
           + Create Offer Folder
         </Link>

@@ -36,7 +36,7 @@ export function OfferFolderPage() {
   if (!offer) {
     return (
       <div className="card">
-        <p style={{ color: 'var(--slate-600)' }}>Offer not found.</p>
+        <p style={{ color: 'var(--gray-600)' }}>Offer not found.</p>
         <button type="button" className="btn-secondary" onClick={() => navigate('/')}>Dashboard</button>
       </div>
     )
@@ -46,10 +46,10 @@ export function OfferFolderPage() {
   return (
     <>
       <div className="card">
-        <nav style={{ marginBottom: '1rem', fontSize: '0.875rem' }}>
-          <Link to="/" style={{ color: 'var(--slate-500)' }}>Dashboard</Link>
-          <span style={{ margin: '0 0.5rem', color: 'var(--slate-400)' }}>→</span>
-          <span style={{ color: 'var(--miebach-navy)' }}>Offer: {m.offerName}</span>
+        <nav className="breadcrumb" style={{ marginBottom: '1rem' }}>
+          <Link to="/">Dashboard</Link>
+          <span style={{ margin: '0 0.5rem' }}>→</span>
+          <span>Offer: {m.offerName}</span>
         </nav>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem' }}>
           <h2 className="section-title" style={{ margin: 0 }}>{m.offerName}</h2>
@@ -57,16 +57,16 @@ export function OfferFolderPage() {
             {offer.status}
           </span>
         </div>
-        <p style={{ margin: '0 0 1rem 0', color: 'var(--slate-600)', fontSize: '0.875rem' }}>
+        <p style={{ margin: '0 0 1rem 0', color: 'var(--gray-600)', fontSize: '0.875rem' }}>
           GID: <strong>{m.gid}</strong> · Files in this folder inherit the metadata below. On SharePoint, uploads will go here.
         </p>
         <dl style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: '0.5rem 1.5rem', margin: 0, fontSize: '0.9375rem' }}>
-          <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Miebach Office</dt><dd style={{ margin: 0 }}>{m.miebachOffice}</dd>
-          <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Office Region</dt><dd style={{ margin: 0 }}>{m.officeRegion}</dd>
-          <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Creation Date</dt><dd style={{ margin: 0 }}>{m.creationDate}</dd>
-          <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Customer</dt><dd style={{ margin: 0 }}>{m.customerName}</dd>
-          <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Service Pillar</dt><dd style={{ margin: 0 }}>{m.servicePillar}</dd>
-          <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Billing Partner</dt><dd style={{ margin: 0 }}>{m.billingPartner}</dd>
+          <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Miebach Office</dt><dd style={{ margin: 0 }}>{m.miebachOffice}</dd>
+          <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Office Region</dt><dd style={{ margin: 0 }}>{m.officeRegion}</dd>
+          <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Creation Date</dt><dd style={{ margin: 0 }}>{m.creationDate}</dd>
+          <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Customer</dt><dd style={{ margin: 0 }}>{m.customerName}</dd>
+          <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Service Pillar</dt><dd style={{ margin: 0 }}>{m.servicePillar}</dd>
+          <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Billing Partner</dt><dd style={{ margin: 0 }}>{m.billingPartner}</dd>
         </dl>
         <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           {offer.status === 'offer' && (
@@ -93,7 +93,7 @@ export function OfferFolderPage() {
 
       <div className="card">
         <h3 className="section-title" style={{ fontSize: '1.1rem' }}>Files in this offer folder</h3>
-        <p style={{ margin: '0 0 1rem 0', color: 'var(--slate-600)', fontSize: '0.875rem' }}>
+        <p style={{ margin: '0 0 1rem 0', color: 'var(--gray-600)', fontSize: '0.875rem' }}>
           Upload or create files here. In SharePoint, files will inherit this offer&apos;s metadata.
         </p>
         <input
@@ -106,7 +106,7 @@ export function OfferFolderPage() {
           Upload file
         </button>
         {files.length === 0 ? (
-          <p style={{ color: 'var(--slate-500)', margin: 0 }}>No files yet.</p>
+          <p style={{ color: 'var(--gray-500)', margin: 0 }}>No files yet.</p>
         ) : (
           <ul className="list-offers" style={{ margin: 0 }}>
             {files.map(f => (

@@ -70,13 +70,13 @@ export const BILLING_PARTNERS = [
 ]
 
 export const PROJECT_MANAGERS = [
-  'Anna Schmidt', 'Thomas Müller', 'Maria Garcia', 'John Smith', 'Lisa Chen',
-  'Michael Brown', 'Sarah Johnson', 'David Wilson',
+  'Carlos Torres', 'Anna Schmidt', 'Thomas Müller', 'Maria Garcia', 'John Smith', 
+  'Lisa Chen', 'Sarah Johnson', 'David Wilson',
 ]
 
 export const PROJECT_TEAM_MEMBERS = [
-  'Anna Schmidt', 'Thomas Müller', 'Maria Garcia', 'John Smith', 'Lisa Chen',
-  'Michael Brown', 'Sarah Johnson', 'David Wilson', 'Emma Davis', 'James Lee',
+  'Carlos Torres', 'Anna Schmidt', 'Thomas Müller', 'Maria Garcia', 'John Smith', 
+  'Lisa Chen', 'Sarah Johnson', 'David Wilson', 'Emma Davis', 'James Lee',
   'Sophie Martin', 'Carlos Rodriguez',
 ]
 

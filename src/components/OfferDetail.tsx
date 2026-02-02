@@ -11,7 +11,7 @@ export function OfferDetail() {
   if (!offer) {
     return (
       <div className="card">
-        <p style={{ color: 'var(--slate-600)' }}>Offer not found.</p>
+        <p style={{ color: 'var(--gray-600)' }}>Offer not found.</p>
         <button type="button" className="btn-secondary" onClick={() => navigate('/')}>Back to list</button>
       </div>
     )
@@ -26,23 +26,23 @@ export function OfferDetail() {
           {offer.status}
         </span>
       </div>
-      <p style={{ margin: '0 0 1rem 0', color: 'var(--slate-600)', fontSize: '0.875rem' }}>
+      <p style={{ margin: '0 0 1rem 0', color: 'var(--gray-600)', fontSize: '0.875rem' }}>
         GID: <strong>{m.gid}</strong> · Files in this folder inherit the metadata below.
       </p>
       <dl style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: '0.5rem 1.5rem', margin: 0, fontSize: '0.9375rem' }}>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Miebach Office</dt><dd style={{ margin: 0 }}>{m.miebachOffice}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Office Region</dt><dd style={{ margin: 0 }}>{m.officeRegion}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Creation Date</dt><dd style={{ margin: 0 }}>{m.creationDate}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Offer Year</dt><dd style={{ margin: 0 }}>{m.offerYear}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Customer</dt><dd style={{ margin: 0 }}>{m.customerName}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Industry</dt><dd style={{ margin: 0 }}>{m.customerIndustry}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Segment</dt><dd style={{ margin: 0 }}>{m.customerSegment ?? '—'}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Country</dt><dd style={{ margin: 0 }}>{m.customerCountry}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Service Pillar</dt><dd style={{ margin: 0 }}>{m.servicePillar}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Service Line</dt><dd style={{ margin: 0 }}>{m.serviceLine}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Project Type</dt><dd style={{ margin: 0 }}>{m.projectType}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Billing Partner</dt><dd style={{ margin: 0 }}>{m.billingPartner}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Project Manager</dt><dd style={{ margin: 0 }}>{m.projectManager ?? '—'}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Miebach Office</dt><dd style={{ margin: 0 }}>{m.miebachOffice}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Office Region</dt><dd style={{ margin: 0 }}>{m.officeRegion}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Creation Date</dt><dd style={{ margin: 0 }}>{m.creationDate}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Offer Year</dt><dd style={{ margin: 0 }}>{m.offerYear}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Customer</dt><dd style={{ margin: 0 }}>{m.customerName}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Industry</dt><dd style={{ margin: 0 }}>{m.customerIndustry}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Segment</dt><dd style={{ margin: 0 }}>{m.customerSegment ?? '—'}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Country</dt><dd style={{ margin: 0 }}>{m.customerCountry}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Service Pillar</dt><dd style={{ margin: 0 }}>{m.servicePillar}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Service Line</dt><dd style={{ margin: 0 }}>{m.serviceLine}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Project Type</dt><dd style={{ margin: 0 }}>{m.projectType}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Billing Partner</dt><dd style={{ margin: 0 }}>{m.billingPartner}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Project Manager</dt><dd style={{ margin: 0 }}>{m.projectManager ?? '—'}</dd>
       </dl>
       <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
         {offer.status === 'offer' && (

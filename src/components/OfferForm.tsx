@@ -80,13 +80,13 @@ export function OfferForm() {
 
   return (
     <form onSubmit={handleSubmit} className="card">
-      <nav style={{ marginBottom: '1rem', fontSize: '0.875rem' }}>
-        <Link to="/" style={{ color: 'var(--slate-500)' }}>Dashboard</Link>
-        <span style={{ margin: '0 0.5rem', color: 'var(--slate-400)' }}>→</span>
-        <span style={{ color: 'var(--miebach-navy)' }}>Create Offer Folder</span>
+      <nav className="breadcrumb" style={{ marginBottom: '1rem' }}>
+        <Link to="/">Dashboard</Link>
+        <span style={{ margin: '0 0.5rem' }}>→</span>
+        <span>Create Offer Folder</span>
       </nav>
       <h2 className="section-title">Create Offer Folder</h2>
-      <p style={{ margin: '0 0 1rem 0', color: 'var(--slate-600)', fontSize: '0.875rem' }}>
+      <p style={{ margin: '0 0 1rem 0', color: 'var(--gray-600)', fontSize: '0.875rem' }}>
         GID is generated automatically (e.g. GID-MUN-25-0001). All metadata will be inherited by files placed in this offer folder.
       </p>
 
@@ -113,7 +113,7 @@ export function OfferForm() {
         </div>
         <div>
           <label>Office Region</label>
-          <input type="text" value={officeRegion} readOnly disabled style={{ background: 'var(--slate-50)', color: 'var(--slate-600)' }} />
+          <input type="text" value={officeRegion} readOnly disabled style={{ background: 'var(--gray-50)', color: 'var(--gray-600)' }} />
         </div>
         <div>
           <label>Creation Date *</label>
@@ -129,7 +129,7 @@ export function OfferForm() {
       <div className="form-row three">
         <div>
           <label>Offer Year</label>
-          <input type="text" value={offerYear} readOnly disabled style={{ background: 'var(--slate-50)', color: 'var(--slate-600)' }} />
+          <input type="text" value={offerYear} readOnly disabled style={{ background: 'var(--gray-50)', color: 'var(--gray-600)' }} />
         </div>
         <div>
           <label>Customer Name *</label>

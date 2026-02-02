@@ -19,7 +19,7 @@ export function ProjectDetail() {
   if (!project) {
     return (
       <div className="card">
-        <p style={{ color: 'var(--slate-600)' }}>Project not found.</p>
+        <p style={{ color: 'var(--gray-600)' }}>Project not found.</p>
         <button type="button" className="btn-secondary" onClick={() => navigate('/')}>Back to list</button>
       </div>
     )
@@ -47,17 +47,17 @@ export function ProjectDetail() {
           {project.status}
         </span>
       </div>
-      <p style={{ margin: '0 0 1rem 0', color: 'var(--slate-600)', fontSize: '0.875rem' }}>
+      <p style={{ margin: '0 0 1rem 0', color: 'var(--gray-600)', fontSize: '0.875rem' }}>
         GID: <strong>{m.gid}</strong> · Service Pillar: <strong>{m.servicePillar}</strong>. All files in subfolders inherit metadata; Document Type is set per folder.
       </p>
 
       <h3 style={{ margin: '1.25rem 0 0.5rem 0', fontSize: '1rem' }}>Project metadata</h3>
       <dl style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: '0.5rem 1rem', margin: 0, fontSize: '0.9375rem' }}>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Starting Date</dt><dd style={{ margin: 0 }}>{m.startingDate}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Project Year</dt><dd style={{ margin: 0 }}>{m.projectYear}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Project Manager</dt><dd style={{ margin: 0 }}>{m.projectManager}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Project Team</dt><dd style={{ margin: 0 }}>{m.projectTeam?.length ? m.projectTeam.join(', ') : '—'}</dd>
-        <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Additional Keywords</dt><dd style={{ margin: 0 }}>{m.additionalKeywords ?? '—'}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Starting Date</dt><dd style={{ margin: 0 }}>{m.startingDate}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Project Year</dt><dd style={{ margin: 0 }}>{m.projectYear}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Project Manager</dt><dd style={{ margin: 0 }}>{m.projectManager}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Project Team</dt><dd style={{ margin: 0 }}>{m.projectTeam?.length ? m.projectTeam.join(', ') : '—'}</dd>
+        <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Additional Keywords</dt><dd style={{ margin: 0 }}>{m.additionalKeywords ?? '—'}</dd>
       </dl>
 
       <h3 style={{ margin: '1.25rem 0 0.5rem 0', fontSize: '1rem' }}>Folder structure (Document Type per folder)</h3>
@@ -66,7 +66,7 @@ export function ProjectDetail() {
           <li key={folder}>
             📁 {folder}
             {FOLDER_DOCUMENT_TYPES[folder] && (
-              <span style={{ fontSize: '0.75rem', color: 'var(--slate-500)', marginLeft: '0.5rem' }}>
+              <span style={{ fontSize: '0.75rem', color: 'var(--gray-500)', marginLeft: '0.5rem' }}>
                 → Document Type: {FOLDER_DOCUMENT_TYPES[folder]}
               </span>
             )}
@@ -77,10 +77,10 @@ export function ProjectDetail() {
       {project.status === 'active' && !closed && (
         <>
           <h3 style={{ margin: '1.25rem 0 0.5rem 0', fontSize: '1rem' }}>Close project</h3>
-          <p style={{ margin: '0 0 0.75rem 0', color: 'var(--slate-600)', fontSize: '0.875rem' }}>
+          <p style={{ margin: '0 0 0.75rem 0', color: 'var(--gray-600)', fontSize: '0.875rem' }}>
             When the project is finished, the Project Manager can close the project and send it to storage. The following will be copied:
           </p>
-          <ul style={{ margin: '0 0 1rem 0', paddingLeft: '1.25rem', color: 'var(--slate-700)' }}>
+          <ul style={{ margin: '0 0 1rem 0', paddingLeft: '1.25rem', color: 'var(--gray-700)' }}>
             <li><strong>KM Team storage</strong> (folder: &quot;{m.offerName}&quot;): Offer Folder, Project Summary Anonymized, Suppliers Information, KM Files</li>
             <li><strong>MarCom storage</strong>: Reference Page & Case Study</li>
           </ul>

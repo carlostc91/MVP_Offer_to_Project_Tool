@@ -16,7 +16,7 @@ export function OfferList() {
     <div className="card">
       <h2 className="section-title">Offer Folders</h2>
       {offers.length === 0 ? (
-        <p style={{ color: 'var(--slate-500)', margin: 0 }}>
+        <p style={{ color: 'var(--gray-500)', margin: 0 }}>
           No offer folders yet. Create one to get started.
         </p>
       ) : (
@@ -25,7 +25,7 @@ export function OfferList() {
             <li key={offer.id}>
               <div>
                 <strong>{offer.metadata.offerName}</strong>
-                <span style={{ marginLeft: '0.5rem', fontSize: '0.8125rem', color: 'var(--slate-500)' }}>
+                <span style={{ marginLeft: '0.5rem', fontSize: '0.8125rem', color: 'var(--gray-500)' }}>
                   {offer.metadata.gid} · {offer.metadata.customerName}
                 </span>
                 <div style={{ marginTop: '0.25rem' }}>

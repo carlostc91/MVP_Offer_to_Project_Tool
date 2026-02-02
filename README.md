@@ -31,7 +31,11 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). Build for production:
+Open [http://localhost:5173](http://localhost:5173).
+
+**Logo:** The header uses `public/miebach-logo.svg` (a white word mark). Replace this file with the official Miebach logo from your brand kit if you have it; keep the same filename or update the `src` in `src/App.tsx`.
+
+Build for production:
 
 ```bash
 npm run build

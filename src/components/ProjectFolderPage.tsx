@@ -47,7 +47,7 @@ export function ProjectFolderPage() {
   if (!project) {
     return (
       <div className="card">
-        <p style={{ color: 'var(--slate-600)' }}>Project not found.</p>
+        <p style={{ color: 'var(--gray-600)' }}>Project not found.</p>
         <button type="button" className="btn-secondary" onClick={() => navigate('/')}>Dashboard</button>
       </div>
     )
@@ -57,10 +57,10 @@ export function ProjectFolderPage() {
   return (
     <>
       <div className="card">
-        <nav style={{ marginBottom: '1rem', fontSize: '0.875rem' }}>
-          <Link to="/" style={{ color: 'var(--slate-500)' }}>Dashboard</Link>
-          <span style={{ margin: '0 0.5rem', color: 'var(--slate-400)' }}>→</span>
-          <span style={{ color: 'var(--miebach-navy)' }}>Project: {m.offerName}</span>
+        <nav className="breadcrumb" style={{ marginBottom: '1rem' }}>
+          <Link to="/">Dashboard</Link>
+          <span style={{ margin: '0 0.5rem' }}>→</span>
+          <span>Project: {m.offerName}</span>
         </nav>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
           <h2 className="section-title" style={{ margin: 0 }}>Project: {m.offerName}</h2>
@@ -68,13 +68,13 @@ export function ProjectFolderPage() {
             {project.status}
           </span>
         </div>
-        <p style={{ margin: '0 0 1rem 0', color: 'var(--slate-600)', fontSize: '0.875rem' }}>
+        <p style={{ margin: '0 0 1rem 0', color: 'var(--gray-600)', fontSize: '0.875rem' }}>
           GID: <strong>{m.gid}</strong> · Service Pillar: <strong>{m.servicePillar}</strong>. Upload files into each folder; they will inherit metadata and Document Type. On SharePoint, each section maps to a folder.
         </p>
         <dl style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: '0.5rem 1rem', margin: 0, fontSize: '0.9375rem' }}>
-          <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Starting Date</dt><dd style={{ margin: 0 }}>{m.startingDate}</dd>
-          <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Project Manager</dt><dd style={{ margin: 0 }}>{m.projectManager}</dd>
-          <dt style={{ color: 'var(--slate-500)', fontWeight: 500 }}>Project Team</dt><dd style={{ margin: 0 }}>{m.projectTeam?.length ? m.projectTeam.join(', ') : '—'}</dd>
+          <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Starting Date</dt><dd style={{ margin: 0 }}>{m.startingDate}</dd>
+          <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Project Manager</dt><dd style={{ margin: 0 }}>{m.projectManager}</dd>
+          <dt style={{ color: 'var(--gray-500)', fontWeight: 500 }}>Project Team</dt><dd style={{ margin: 0 }}>{m.projectTeam?.length ? m.projectTeam.join(', ') : '—'}</dd>
         </dl>
         <div style={{ marginTop: '1rem' }}>
           <button type="button" className="btn-secondary" onClick={() => navigate('/')}>Dashboard</button>
@@ -99,10 +99,10 @@ export function ProjectFolderPage() {
         {project.status === 'active' && !closed && (
           <>
             <h3 className="section-title" style={{ fontSize: '1.1rem' }}>Close project</h3>
-            <p style={{ margin: '0 0 0.75rem 0', color: 'var(--slate-600)', fontSize: '0.875rem' }}>
+            <p style={{ margin: '0 0 0.75rem 0', color: 'var(--gray-600)', fontSize: '0.875rem' }}>
               When the project is finished, the Project Manager can close the project and send it to storage.
             </p>
-            <ul style={{ margin: '0 0 1rem 0', paddingLeft: '1.25rem', color: 'var(--slate-700)' }}>
+            <ul style={{ margin: '0 0 1rem 0', paddingLeft: '1.25rem', color: 'var(--gray-700)' }}>
               <li><strong>KM Team storage</strong> (folder: &quot;{m.offerName}&quot;): Offer Folder, Project Summary Anonymized, Suppliers Information, KM Files</li>
               <li><strong>MarCom storage</strong>: Reference Page & Case Study</li>
             </ul>
@@ -147,11 +147,11 @@ function ProjectFolderSection({
 }: ProjectFolderSectionProps) {
   return (
     <div className="card">
-      <h3 style={{ margin: '0 0 0.25rem 0', fontSize: '1.05rem', color: 'var(--miebach-navy)' }}>
+      <h3 style={{ margin: '0 0 0.25rem 0', fontSize: '1.05rem', color: 'var(--miebach-charcoal)' }}>
         📁 {folderName}
       </h3>
       {documentType && (
-        <p style={{ margin: '0 0 1rem 0', fontSize: '0.8125rem', color: 'var(--slate-500)' }}>
+        <p style={{ margin: '0 0 1rem 0', fontSize: '0.8125rem', color: 'var(--gray-500)' }}>
           Document Type: {documentType}
         </p>
       )}
@@ -165,7 +165,7 @@ function ProjectFolderSection({
         Upload file
       </button>
       {files.length === 0 ? (
-        <p style={{ color: 'var(--slate-500)', margin: 0 }}>No files yet.</p>
+        <p style={{ color: 'var(--gray-500)', margin: 0 }}>No files yet.</p>
       ) : (
         <ul className="list-offers" style={{ margin: 0 }}>
           {files.map(f => (

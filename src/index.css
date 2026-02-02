@@ -1,24 +1,40 @@
+/* Miebach Consulting – colores del logo oficial (teal + charcoal) */
+
 :root {
-  --miebach-navy: #0f2942;
-  --miebach-navy-light: #1a3a5c;
-  --miebach-gold: #c4a35a;
-  --miebach-gold-light: #d4b86a;
-  --slate-50: #f8fafc;
-  --slate-100: #f1f5f9;
-  --slate-200: #e2e8f0;
-  --slate-300: #cbd5e1;
-  --slate-400: #94a3b8;
-  --slate-500: #64748b;
-  --slate-600: #475569;
-  --slate-700: #334155;
-  --slate-800: #1e293b;
+  /* Primary – charcoal del logo (texto "miebach") */
+  --miebach-charcoal: #2d2d2d;
+  /* Header – navy oscuro para contraste con logo blanco */
+  --miebach-navy: #0a1628;
+  --miebach-navy-light: #132f4c;
+  --miebach-navy-soft: rgba(10, 22, 40, 0.06);
+  /* Accent – teal del logo (barras) */
+  --miebach-teal: #00a3a0;
+  --miebach-teal-dark: #008c89;
+  --miebach-teal-soft: rgba(0, 163, 160, 0.12);
+  /* Alias para compatibilidad */
+  --miebach-accent: var(--miebach-teal);
+  --miebach-accent-hover: var(--miebach-teal-dark);
+  --miebach-accent-soft: var(--miebach-teal-soft);
+  /* Neutrals */
+  --gray-50: #fafafa;
+  --gray-100: #f4f4f5;
+  --gray-200: #e4e4e7;
+  --gray-300: #d4d4d8;
+  --gray-400: #a1a1aa;
+  --gray-500: #71717a;
+  --gray-600: #52525b;
+  --gray-700: #3f3f46;
+  --gray-800: #27272a;
   --white: #ffffff;
-  --radius: 8px;
-  --radius-lg: 12px;
-  --shadow: 0 1px 3px rgba(15, 41, 66, 0.08);
-  --shadow-md: 0 4px 12px rgba(15, 41, 66, 0.1);
-  --font-sans: 'DM Sans', system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  /* Layout */
+  --radius: 6px;
+  --radius-lg: 10px;
+  --shadow-sm: 0 1px 2px rgba(45, 45, 45, 0.04);
+  --shadow: 0 2px 8px rgba(45, 45, 45, 0.06);
+  --shadow-md: 0 4px 16px rgba(45, 45, 45, 0.08);
+  /* Typography – sans-serif moderna (alineada con logo Miebach) */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 * {
@@ -29,9 +45,9 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.5;
-  color: var(--slate-800);
-  background: var(--slate-50);
+  line-height: 1.55;
+  color: var(--gray-800);
+  background: var(--gray-50);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -40,9 +56,10 @@ body {
 }
 
 h1, h2, h3 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  color: var(--miebach-navy);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--miebach-charcoal);
+  letter-spacing: -0.02em;
 }
 
 h1 { font-size: 1.75rem; }
@@ -52,7 +69,7 @@ h3 { font-size: 1.25rem; }
 label {
   display: block;
   font-weight: 500;
-  color: var(--slate-700);
+  color: var(--gray-700);
   margin-bottom: 0.35rem;
   font-size: 0.875rem;
 }
@@ -61,22 +78,28 @@ input, select, textarea {
   font-family: inherit;
   font-size: 0.9375rem;
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--slate-200);
+  border: 1px solid var(--gray-200);
   border-radius: var(--radius);
   background: var(--white);
-  color: var(--slate-800);
+  color: var(--gray-800);
   width: 100%;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: var(--miebach-navy);
-  box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.12);
+  border-color: var(--miebach-teal);
+  box-shadow: 0 0 0 3px var(--miebach-teal-soft);
 }
 
 input::placeholder, textarea::placeholder {
-  color: var(--slate-400);
+  color: var(--gray-400);
+}
+
+input:disabled {
+  background: var(--gray-100);
+  color: var(--gray-500);
+  cursor: not-allowed;
 }
 
 button {
@@ -84,7 +107,7 @@ button {
   font-weight: 600;
   cursor: pointer;
   border-radius: var(--radius);
-  transition: background 0.15s, transform 0.05s;
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
 }
 
 button:active {
@@ -105,33 +128,34 @@ button:active {
 
 .btn-secondary {
   background: var(--white);
-  color: var(--miebach-navy);
-  border: 1px solid var(--slate-300);
+  color: var(--miebach-charcoal);
+  border: 1px solid var(--gray-300);
   padding: 0.625rem 1.25rem;
   font-size: 0.9375rem;
 }
 
 .btn-secondary:hover {
-  background: var(--slate-50);
-  border-color: var(--slate-400);
+  background: var(--gray-50);
+  border-color: var(--gray-400);
 }
 
 .btn-accent {
-  background: var(--miebach-gold);
-  color: var(--miebach-navy);
+  background: var(--miebach-accent);
+  color: var(--white);
   border: none;
   padding: 0.625rem 1.25rem;
   font-size: 0.9375rem;
 }
 
 .btn-accent:hover {
-  background: var(--miebach-gold-light);
+  background: var(--miebach-accent-hover);
 }
 
+/* Header – Miebach-style full-width bar */
 .app-header {
   background: var(--miebach-navy);
   color: var(--white);
-  padding: 1rem 2rem;
+  padding: 0.875rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -140,16 +164,111 @@ button:active {
 
 .app-header h1 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: 1.375rem;
+  font-weight: 600;
   color: var(--white);
+  letter-spacing: -0.02em;
 }
 
 .app-header .tagline {
   font-size: 0.8125rem;
-  opacity: 0.9;
-  margin-left: 0.5rem;
+  opacity: 0.88;
+  font-weight: 400;
 }
 
+.app-header-logo img {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.app-header nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.app-header nav a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  transition: background 0.15s, color 0.15s;
+}
+
+.app-header nav a:hover {
+  background: rgba(0, 163, 160, 0.25);
+  color: var(--white);
+}
+
+/* User profile in header */
+.user-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius);
+  color: var(--white);
+  transition: background 0.15s;
+}
+
+.user-profile-header:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--miebach-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-avatar svg {
+  width: 20px;
+  height: 20px;
+  color: var(--white);
+}
+
+.user-name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+  .app-header .tagline {
+    display: none;
+  }
+  .container {
+    padding: 1rem;
+  }
+  .card {
+    padding: 1.25rem 1.5rem;
+  }
+  .form-row.two,
+  .form-row.three {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Main content */
 .container {
   max-width: 960px;
   margin: 0 auto;
@@ -160,15 +279,19 @@ button:active {
   background: var(--white);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
-  padding: 1.5rem 2rem;
+  padding: 1.75rem 2rem;
   margin-bottom: 1.5rem;
+  border: 1px solid var(--gray-100);
 }
 
 .section-title {
   margin: 0 0 1rem 0;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--miebach-gold);
+  border-bottom: 2px solid var(--miebach-teal);
   font-size: 1.25rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--miebach-charcoal);
 }
 
 .form-row {
@@ -183,11 +306,11 @@ button:active {
 .field-optional::after {
   content: ' (optional)';
   font-weight: 400;
-  color: var(--slate-500);
+  color: var(--gray-500);
 }
 
 .multi-select-wrap {
-  border: 1px solid var(--slate-200);
+  border: 1px solid var(--gray-200);
   border-radius: var(--radius);
   padding: 0.5rem 0.75rem;
   background: var(--white);
@@ -195,18 +318,18 @@ button:active {
 }
 
 .multi-select-wrap:focus-within {
-  border-color: var(--miebach-navy);
-  box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.12);
+  border-color: var(--miebach-teal);
+  box-shadow: 0 0 0 3px var(--miebach-teal-soft);
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  background: var(--slate-100);
-  color: var(--slate-700);
+  background: var(--gray-100);
+  color: var(--gray-700);
   padding: 0.25rem 0.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 0.8125rem;
   margin: 0.15rem 0.15rem 0 0;
 }
@@ -215,16 +338,17 @@ button:active {
   background: none;
   border: none;
   padding: 0;
-  color: var(--slate-500);
+  color: var(--gray-500);
   font-size: 1rem;
   line-height: 1;
   cursor: pointer;
 }
 
 .chip button:hover {
-  color: var(--slate-700);
+  color: var(--gray-700);
 }
 
+/* List – offers/projects */
 .list-offers {
   list-style: none;
   padding: 0;
@@ -237,34 +361,36 @@ button:active {
   justify-content: space-between;
   padding: 1rem 1.25rem;
   background: var(--white);
-  border: 1px solid var(--slate-200);
+  border: 1px solid var(--gray-200);
   border-radius: var(--radius);
   margin-bottom: 0.5rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .list-offers li:hover {
-  border-color: var(--slate-300);
-  box-shadow: var(--shadow);
+  border-color: var(--gray-300);
+  box-shadow: var(--shadow-sm);
 }
 
 .badge {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
   text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
-.badge-offer { background: var(--slate-200); color: var(--slate-700); }
+.badge-offer { background: var(--gray-200); color: var(--gray-700); }
 .badge-won { background: #dcfce7; color: #166534; }
 .badge-project { background: #dbeafe; color: #1e40af; }
-.badge-closed { background: var(--slate-200); color: var(--slate-600); }
+.badge-closed { background: var(--gray-200); color: var(--gray-600); }
 
 .folder-structure {
-  font-family: monospace;
+  font-family: var(--font-sans);
   font-size: 0.875rem;
-  background: var(--slate-50);
-  border: 1px solid var(--slate-200);
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
   border-radius: var(--radius);
   padding: 1rem 1.25rem;
   margin: 1rem 0;
@@ -298,4 +424,26 @@ button:active {
   padding: 1rem 1.25rem;
   border-radius: var(--radius);
   margin: 1rem 0;
+}
+
+/* Breadcrumb – consulting-style nav */
+.breadcrumb {
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  color: var(--gray-500);
+}
+
+.breadcrumb a {
+  color: var(--gray-500);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--miebach-teal);
+  text-decoration: underline;
+}
+
+.breadcrumb span:last-child {
+  color: var(--miebach-charcoal);
+  font-weight: 500;
 }

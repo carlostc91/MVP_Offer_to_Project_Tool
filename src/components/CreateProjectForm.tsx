@@ -61,7 +61,7 @@ export function CreateProjectForm() {
   if (!offer) {
     return (
       <div className="card">
-        <p style={{ color: 'var(--slate-600)' }}>Offer not found.</p>
+        <p style={{ color: 'var(--gray-600)' }}>Offer not found.</p>
         <button type="button" className="btn-secondary" onClick={() => navigate('/')}>Dashboard</button>
       </div>
     )
@@ -69,8 +69,15 @@ export function CreateProjectForm() {
 
   return (
     <div className="card">
+      <nav className="breadcrumb" style={{ marginBottom: '1rem' }}>
+        <Link to="/">Dashboard</Link>
+        <span style={{ margin: '0 0.5rem' }}>→</span>
+        <Link to={`/offer/${offerId}`}>Offer: {offer.metadata.offerName}</Link>
+        <span style={{ margin: '0 0.5rem' }}>→</span>
+        <span>Create Project Folder</span>
+      </nav>
       <h2 className="section-title">Create Project Folder</h2>
-      <p style={{ margin: '0 0 1rem 0', color: 'var(--slate-600)', fontSize: '0.875rem' }}>
+      <p style={{ margin: '0 0 1rem 0', color: 'var(--gray-600)', fontSize: '0.875rem' }}>
         Based on offer: <strong>{offer.metadata.offerName}</strong> ({offer.metadata.gid}). Service Pillar: <strong>{offer.metadata.servicePillar}</strong>.
       </p>
 
@@ -84,7 +91,7 @@ export function CreateProjectForm() {
               <li key={folder}>
                 📁 {folder}
                 {FOLDER_DOCUMENT_TYPES[folder] && (
-                  <span style={{ fontSize: '0.75rem', color: 'var(--slate-500)', marginLeft: '0.5rem' }}>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--gray-500)', marginLeft: '0.5rem' }}>
                     → Document Type: {FOLDER_DOCUMENT_TYPES[folder]}
                   </span>
                 )}
@@ -111,7 +118,7 @@ export function CreateProjectForm() {
             </div>
             <div>
               <label>Project Year</label>
-              <input type="text" value={projectYear} readOnly disabled style={{ background: 'var(--slate-50)', color: 'var(--slate-600)' }} />
+              <input type="text" value={projectYear} readOnly disabled style={{ background: 'var(--gray-50)', color: 'var(--gray-600)' }} />
             </div>
           </div>
 
